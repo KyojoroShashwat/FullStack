@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<h2>Edit Course</h2>
+<form action="/courses/<%= course._id %>?_method=PUT" method="POST">
+    <div>
+        <label for="courseName">Course Name (Cannot be changed):</label>
+        <input type="text" id="courseName" name="course[courseName]" value="<%= course.courseName %>" readonly>
+    </div>
+    <div>
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="course[price]" value="<%= course.price %>" required>
+    </div>
+    <div>
+        <label for="image">Image URL:</label>
+        <input type="text" id="image" name="course[image]" value="<%= course.image %>" required>
+    </div>
+    <div>
+        <label for="duration">Duration:</label>
+        <input type="text" id="duration" name="course[duration]" value="<%= course.duration %>" required>
+    </div>
+    <div>
+        <label for="courseStartDate">Course Start Date:</label>
+        <input type="date" id="courseStartDate" name="course[courseStartDate]" value="<%= course.courseStartDate.toISOString().split('T')[0] %>" required>
+    </div>
+    <button type="submit">Update</button>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<h2>All Courses</h2>
+<ul>
+    <% for(let course of courses) { %>
+        <li>
+            <a href="/courses/<%= course._id %>"><%= course.courseName %></a>
+        </li>
+    <% } %>
+</ul>
+
+<%- include('../partials/footer') %>

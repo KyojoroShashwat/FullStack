@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Exam</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/courses">Courses</a></li>
+                <% if(currentUser) { %>
+                    <li><a href="/course/new">New Course</a></li>
+                    <li style="float:right">
+                        <form action="/logout" method="POST" style="display:inline;">
+                            <button type="submit">Logout</button>
+                        </form>
+                    </li>
+                    <li style="float:right; padding: 14px 16px;">Welcome, <%= currentUser.name %></li>
+                <% } else { %>
+                    <li style="float:right"><a href="/login">Login</a></li>
+                    <li style="float:right"><a href="/register">Register</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+    <main>

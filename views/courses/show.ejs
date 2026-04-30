@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+
+<h2><%= course.courseName %></h2>
+<img src="<%= course.image %>" alt="<%= course.courseName %>" width="300">
+<p>Price: $<%= course.price %></p>
+<p>Duration: <%= course.duration %></p>
+<p>Start Date: <%= course.courseStartDate.toDateString() %></p>
+
+<a href="/courses/<%= course._id %>/edit">Edit Course</a>
+
+<form action="/courses/<%= course._id %>/delete?_method=DELETE" method="POST" style="display:inline;">
+    <button type="submit">Delete Course</button>
+</form>
+
+<%- include('../partials/footer') %>
